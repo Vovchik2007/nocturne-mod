@@ -1,0 +1,26 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Unpack project
+        run: unzip -q nocturne-mod.zip
+      - name: Build
+        working-directory: nocturne-mod
+        run: |
+          chmod +x ./gradlew
+          ./gradlew build --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nocturne-mod
+          path: nocturne-mod/build/libs/*.jar
